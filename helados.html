@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sector Comida</title>
+  <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+  <style>
+    body { margin: 0; }
+    #menu {
+      position: fixed;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(255,255,255,0.85);
+      padding: 10px;
+      border-radius: 8px;
+      z-index: 100;
+    }
+    #menu button {
+      padding: 15px 25px;
+      font-size: 1.5rem;
+      border-radius: 8px;
+      border: none;
+      background-color: #00080f;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    #menu button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div id="menu">
+     <button onclick="window.location.href='estructura.html'">IR A MODELADO</button>
+    <button onclick="window.location.href='comida.html'">Sector Comida</button>
+    <button onclick="window.location.href='frutas.html'">Sector Frutas</button>
+    <button onclick="window.location.href='carnes.html'">Sector Carnes</button>
+  </div>
+  <a-scene>
+    <a-sky src="friales.jpg" rotation="0 -90 0"></a-sky>
+    <a-entity camera look-controls position="0 1.6 0"></a-entity>
+  </a-scene>
+
+</body>
+</html>

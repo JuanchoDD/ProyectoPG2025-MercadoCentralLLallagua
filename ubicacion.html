@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ubicación</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body {
+    min-height: 100vh; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    font-family: Arial, sans-serif;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('FondoIndex2.png') no-repeat center center;
+    background-size: cover;
+    animation: proAnimation 10s infinite alternate ease-in-out;
+    z-index: -1;
+}
+
+@keyframes proAnimation {
+    0% { transform: scale(1) translateY(0); filter: brightness(1) contrast(1); }
+    20% { transform: scale(1.15) translateY(20px); filter: brightness(1.1) contrast(1.05); }
+    40% { transform: scale(1.3) translateY(-20px); filter: brightness(1.05) contrast(1.1); }
+    60% { transform: scale(1.35) translateY(25px); filter: brightness(1.1) contrast(1.08); }
+    80% { transform: scale(1.25) translateY(-10px); filter: brightness(1.08) contrast(1.05); }
+    100% { transform: scale(1) translateY(0); filter: brightness(1) contrast(1); }
+}
+.botones-explora {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 10px;
+    width: 100%;
+}
+
+.btn-verde {
+    text-decoration: none;
+    background: #4CAF50;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+}
+
+.btn-verde:hover { background: #45a049; }
+header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+}
+
+header h1 { color: white; text-shadow: 2px 2px 5px black; }
+
+.icono-3d {
+    width: 200px;
+    height: 200px;
+    position: relative;
+}
+
+.contenedor-ubicacion {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1500px;
+    margin: 30px auto;
+    padding: 20px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 100, 0, 0.15);
+    color: #003300;
+}
+
+.personaje-container {
+    flex: 1.2;
+    height: 400px;
+    min-width: 300px;
+    position: relative;
+}
+
+#loader-3d {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #1E90FF;
+    font-weight: bold;
+    font-size: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    z-index: 5;
+}
+
+.loader-circle {
+    width: 40px;
+    height: 40px;
+    border: 5px solid rgba(30,144,255,0.3);
+    border-top-color: #1E90FF;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+.mapa-container {
+    flex: 1;
+    margin: 0 20px;
+    border: 3px solid #4CAF50;
+    border-radius: 8px;
+    overflow: hidden;
+    min-width: 300px;
+    position: relative;
+}
+
+.info-boxes {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 300px;
+}
+
+.info-box {
+    background: #fdfdfd;
+    padding: 20px;
+    border-radius: 8px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.info-box:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.info-box h3 { color: #2E7D32; margin-top: 0; margin-bottom: 15px; }
+
+@media (max-width: 1024px) {
+    .contenedor-ubicacion { max-width: 100%; }
+}
+
+@media (max-width: 768px) {
+    .contenedor-ubicacion { flex-direction: column; }
+    .mapa-container { margin: 20px 0; }
+    .icono-3d { width: 80px; height: 80px; }
+}
+</style>
+</head>
+<body>
+
+<div class="background"></div>
+
+<div class="botones-explora">
+  <a href="index.html" class="btn-verde">INICIO</a>
+  <a href="galeria.html" class="btn-verde">✨GALERÍA</a>
+  <a href="productos.html" class="btn-verde">🛍 PRODUCTOS</a>
+</div>
+
+<header>
+  <div>
+    <h1>MERCADO CENTRAL "LLALLAGUA"</h1>
+    <img src="escudollallagua.png" alt="Logo" width="70"/>
+    <h2 style="color: lightgreen; text-shadow:1px 1px 4px black;">UBICACIÓN DEL MERCADO CENTRAL</h2>
+  </div>
+  <div id="icono-3d" class="icono-3d" aria-hidden="true"></div>
+
+</header>
+
+<div class="contenedor-ubicacion">
+  <div id="personaje-container" class="personaje-container">
+    <div id="loader-3d">
+      <div class="loader-circle"></div>
+      <span>Cargando modelo 3D...</span>
+    </div>
+  </div>
+
+  <div class="mapa-container">
+    <iframe 
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3785.274057856878!2d-66.5866729250396!3d-18.425861782649402!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x93fce07719d8a1fd%3A0xa43266c4d866ca2f!2sMercado%20Central!5e0!3m2!1ses-419!2sbo!4v1749172641349!5m2!1ses-419!2sbo" 
+      width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+      title="Ubicación del Mercado Central de Llallagua" aria-label="Mapa de Google mostrando la ubicación del Mercado Central">
+    </iframe>
+  </div>
+
+  <div class="info-boxes">
+    <div class="info-box">
+      <h3>📌 CÓMO LLEGAR</h3>
+      <p><strong>Dirección:</strong> Calle Buenos Aires entre Calle Alonzo de Ivañez</p>
+      <p><strong>Referencia:</strong> Final calle Omiste</p>
+    </div>
+    <div class="info-box">
+      <h3>⏰ HORARIOS</h3>
+      <p><strong>Lunes a Viernes:</strong> 6:00 AM - 5:00 PM</p>
+      <p><strong>Sábados:</strong> 7:00 AM - 3:00 PM</p>
+    </div>
+    <div class="info-box">
+      <h3>📞 CONTACTO</h3>
+      <p><strong>Teléfono:</strong> +591 xxxxxxxx</p>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.116.1/build/three.module.js";
+import { FBXLoader } from 'https://cdn.jsdelivr.net/npm/three@0.118.1/examples/jsm/loaders/FBXLoader.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.118.1/examples/jsm/loaders/GLTFLoader.js';
+import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.116.1/examples/jsm/controls/OrbitControls.js";
+
+const containerIcono = document.getElementById("icono-3d");
+const sceneIcono = new THREE.Scene();
+const cameraIcono = new THREE.PerspectiveCamera(50, containerIcono.clientWidth / containerIcono.clientHeight, 0.1, 1000);
+cameraIcono.position.set(0, 0, 3);
+cameraIcono.lookAt(0, 0, 0);
+
+const rendererIcono = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+rendererIcono.setPixelRatio(window.devicePixelRatio || 1);
+rendererIcono.setSize(containerIcono.clientWidth, containerIcono.clientHeight);
+rendererIcono.domElement.style.display = 'block';
+rendererIcono.domElement.style.width = '100%';
+rendererIcono.domElement.style.height = '100%';
+containerIcono.appendChild(rendererIcono.domElement);
+
+const hemi = new THREE.HemisphereLight(0xffffff, 0xffffff, 10.0); 
+sceneIcono.add(hemi);
+const dir = new THREE.DirectionalLight(0xffffff, 8.0); 
+dir.position.set(2, 2, 2);
+sceneIcono.add(dir);
+const ambient = new THREE.AmbientLight(0xffffff, 4.0);
+sceneIcono.add(ambient);
+
+
+let modeloUbicacion = null;
+const gltfLoader = new GLTFLoader();
+gltfLoader.load(
+  'ubicacion.glb',
+  (gltf) => {
+    modeloUbicacion = gltf.scene;
+    modeloUbicacion.scale.set(2.0, 2.0, 2.0); 
+    modeloUbicacion.position.set(0, 0, 0);
+    sceneIcono.add(modeloUbicacion);
+  },
+  undefined,
+  (err) => {
+    console.error('Error cargando ubicacion.glb:', err);
+  }
+);
+
+function animateIcono() {
+  requestAnimationFrame(animateIcono);
+  if (modeloUbicacion) {
+    modeloUbicacion.rotation.y += 0.02; 
+  }
+  rendererIcono.render(sceneIcono, cameraIcono);
+}
+animateIcono();
+
+function resizeIcono() {
+  const w = containerIcono.clientWidth;
+  const h = containerIcono.clientHeight;
+  rendererIcono.setSize(w, h);
+  cameraIcono.aspect = w / h;
+  cameraIcono.updateProjectionMatrix();
+}
+window.addEventListener('resize', resizeIcono);
+const container = document.getElementById('personaje-container');
+const loaderDiv = document.getElementById('loader-3d');
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
+camera.position.set(0, 1.5, 2);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+renderer.setSize(container.clientWidth, container.clientHeight);
+container.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enablePan = false;
+controls.enableZoom = false;
+controls.target.set(0, 1, 0);
+
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+scene.add(ambientLight);
+const directionalLight = new THREE.DirectionalLight(0xffffff, 1.2);
+directionalLight.position.set(5, 10, 5);
+scene.add(directionalLight);
+
+const mixers = [];
+const clock = new THREE.Clock();
+
+const loaderFBX = new FBXLoader();
+loaderFBX.load('personaje2.fbx',
+    function(fbx){
+        fbx.scale.set(0.01,0.01,0.01);
+        fbx.position.set(0,0,0);
+        scene.add(fbx);
+
+        if(fbx.animations.length > 0){
+            const mixer = new THREE.AnimationMixer(fbx);
+            mixer.clipAction(fbx.animations[0]).play();
+            mixers.push(mixer);
+        }
+
+        if (loaderDiv) loaderDiv.style.display = 'none';
+    },
+    function(xhr){ /* progreso opcional */ },
+    function(error){ console.error(error); if (loaderDiv) loaderDiv.innerHTML = "Error al cargar modelo 3D"; }
+);
+
+function animate(){
+    requestAnimationFrame(animate);
+    const delta = clock.getDelta();
+    mixers.forEach(m => m.update(delta));
+    controls.update();
+    renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    camera.aspect = container.clientWidth / container.clientHeight;
+    camera.updateProjectionMatrix();
+    resizeIcono();
+});
+</script>
+
+</body>
+</html>

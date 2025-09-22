@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    #loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:#7ac75b ;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 10000;
+    }
+
+    .loader {
+      width: 50px;
+      height: 50px;
+      border: 5px solid rgba(10, 150, 24, 0.3);
+      border-top-color: #5eff1e;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    #loading-screen p {
+      margin-top: 15px;
+      color: #1E90FF;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      perspective: 1000px;
+      overflow-x: hidden;
+    }
+
+    .background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('FondoIndex.png') no-repeat center center;
+      background-size: cover;
+      z-index: -1;
+      transform-style: preserve-3d;
+      animation: ultraZoom 25s infinite alternate ease-in-out;
+    }
+
+    @keyframes ultraZoom {
+      0% { transform: scale(1.3) translate(0px,0px); filter: brightness(1) contrast(1); }
+      15% { transform: scale(1.33) translate(15px,-10px); filter: brightness(1.04) contrast(1.05); }
+      30% { transform: scale(1.36) translate(-10px,15px); filter: brightness(1.05) contrast(1.08); }
+      50% { transform: scale(1.38) translate(20px,-5px); filter: brightness(1.06) contrast(1.07); }
+      70% { transform: scale(1.35) translate(-15px,10px); filter: brightness(1.03) contrast(1.06); }
+      85% { transform: scale(1.37) translate(5px,-15px); filter: brightness(1.05) contrast(1.08); }
+      100% { transform: scale(1.3) translate(0px,0px); filter: brightness(1) contrast(1); }
+    }
+
+    h1 {
+      text-align: center;
+      padding: 30px 20px;
+      color: #f1c40f;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+      animation: tituloFlotante 3s ease-in-out infinite alternate;
+    }
+
+    .titulo-escudo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .titulo-escudo img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+    }
+
+    .subtitulo {
+      font-size: 1.2rem;
+      color: #ecf0f1;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+
+    @keyframes tituloFlotante {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-10px); }
+    }
+
+    .productos {
+      display: flex;
+      flex-direction: column;
+      gap: 60px;
+      padding: 40px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .producto {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 30px;
+      transform-style: preserve-3d;
+      transition: transform 0.6s ease;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeInUp 1s forwards;
+    }
+
+    .producto:nth-child(even) { flex-direction: row-reverse; }
+
+    @keyframes fadeInUp { to { opacity: 1; transform: translateY(0); } }
+
+    .producto:nth-child(1) { animation-delay: 0.2s; }
+    .producto:nth-child(2) { animation-delay: 0.4s; }
+    .producto:nth-child(3) { animation-delay: 0.6s; }
+    .producto:nth-child(4) { animation-delay: 0.8s; }
+    .producto:nth-child(5) { animation-delay: 1s; }
+    .producto:nth-child(6) { animation-delay: 1.2s; }
+
+    .producto:hover { transform: rotateY(10deg) scale(1.03); }
+
+    .producto img {
+      width: 400px;
+      height: 250px;
+      object-fit: cover;
+      border-radius: 15px;
+      transition: transform 0.5s ease, box-shadow 0.5s ease;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    }
+
+    .producto img:hover {
+      transform: rotateY(15deg) scale(1.05) translateZ(20px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    .info {
+      flex: 1;
+      padding: 20px;
+      background: rgba(0,0,0,0.4);
+      border-radius: 10px;
+      backdrop-filter: blur(5px);
+      transform: translateZ(20px);
+      transition: transform 0.5s ease;
+    }
+
+    .info h2 { margin-bottom: 10px; color: #2ecc71; text-shadow: 1px 1px 3px rgba(0,0,0,0.5); }
+    .info p { line-height: 1.6; }
+  </style>
+</head>
+<body>
+<div id="loading-screen">
+  <div class="loader"></div>
+  <p>Cargando productos...</p>
+</div>
+<div class="background"></div>
+<div class="botones-explora">
+  <a href="index.html" class="btn-verde">INICIO</a>
+  <a href="galeria.html" class="btn-verde">✨GALERÍA</a>
+  <a href="ubicacion.html" class="btn-verde">📌UBICACIÓN</a>
+</div>
+
+<h1>
+  <div class="titulo-escudo">
+    MERCADO CENTRAL "LLALLAGUA"
+    <img src="escudollallagua.png" alt="Escudo LLallagua">
+    <span class="subtitulo">DIFERENTES PRODUCTOS QUE VAS A ENCONTRAR EN EL MERCADO CENTRAL</span>
+  </div>
+</h1>
+
+<section class="productos">
+  <div class="producto">
+    <img src="frutass.jpg" alt="Frutas">
+    <div class="info">
+      <h2>FRUTAS</h2>
+      <p>Encuentra una amplia variedad de frutas frescas y jugosas, desde manzanas, plátanos y naranjas hasta frutas exóticas, todas de excelente calidad y directo del productor.</p>
+    </div>
+  </div>
+
+  <div class="producto">
+    <img src="Imagen3.jpg" alt="Verduras">
+    <div class="info">
+      <h2>VERDURAS</h2>
+      <p>Verduras frescas y saludables para tus comidas diarias, cultivadas localmente y seleccionadas cuidadosamente para garantizar sabor y frescura en cada pieza.</p>
+    </div>
+  </div>
+
+  <div class="producto">
+    <img src="carness.jpg" alt="Carnes">
+    <div class="info">
+      <h2>CARNES</h2>
+      <p>Carnes de alta calidad, frescas y seguras para el consumo. Encuentra cortes de res, cerdo y pollo, ideales para todo tipo de recetas y ocasiones especiales.</p>
+    </div>
+  </div>
+
+  <div class="producto">
+    <img src="comidas.png" alt="Comida rápida">
+    <div class="info">
+      <h2>COMIDAS DE TODO TIPO</h2>
+      <p>Deliciosas opciones de comida de todo tipo, listas para disfrutar, preparadas con ingredientes frescos y de calidad.</p>
+    </div>
+  </div>
+
+  <div class="producto">
+    <img src="friales.jpeg" alt="Friales">
+    <div class="info">
+      <h2>FRIALES</h2>
+      <p>Productos friales variados, como lácteos, yogures y postres refrigerados, perfectos para complementar tus comidas y mantenerlos siempre frescos en casa.</p>
+    </div>
+  </div>
+
+  <div class="producto">
+    <img src="abarrotes.jpg" alt="Abarrotes">
+    <div class="info">
+      <h2>ABARROTES</h2>
+      <p>Todo lo que necesitas en abarrotes, desde arroz, azúcar y aceite hasta productos de despensa esenciales, seleccionados para tu conveniencia y calidad garantizada.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  window.addEventListener('load', () => {
+  const loadingScreen = document.getElementById('loading-screen');
+  setTimeout(() => {
+    loadingScreen.style.display = 'none';
+  }, 5000); 
+});
+
+  document.addEventListener('mousemove', (e) => {
+    const background = document.querySelector('.background');
+    const x = (window.innerWidth / 2 - e.clientX) / 50; 
+    const y = (window.innerHeight / 2 - e.clientY) / 50;
+    background.style.transform = `scale(1.15) translate(${x}px, ${y}px)`;
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html>
+<head>
+  <title>GALERIA</title>
+  <link rel="stylesheet" media="all" href="style.css" />
+</head>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; 
+  }
+
+  body {
+    min-height: 100vh; 
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    font-family: Arial, sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('Imagen66.png') no-repeat center center;
+    background-size: cover;
+    animation: proAnimation 10s infinite alternate ease-in-out;
+    z-index: -1;
+  }
+
+  @keyframes proAnimation {
+    0% {
+      transform: scale(1) translateY(0);
+      filter: brightness(1) contrast(1);
+    }
+    20% {
+      transform: scale(1.15) translateY(20px);
+      filter: brightness(1.1) contrast(1.05);
+    }
+    40% {
+      transform: scale(1.3) translateY(-20px);
+      filter: brightness(1.05) contrast(1.1);
+    }
+    60% {
+      transform: scale(1.35) translateY(25px);
+      filter: brightness(1.1) contrast(1.08);
+    }
+    80% {
+      transform: scale(1.25) translateY(-10px);
+      filter: brightness(1.08) contrast(1.05);
+    }
+    100% {
+      transform: scale(1) translateY(0);
+      filter: brightness(1) contrast(1);
+    }
+  }
+
+  header {
+    text-align: center;
+    padding: 20px;
+    width: 100%;
+  }
+
+  header h1 {
+    color: white;
+    text-shadow: 2px 2px 5px black;
+  }
+
+  .botones-explora {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+    z-index: 1;
+  }
+
+  .btn-verde {
+    text-decoration: none;
+    background: #4CAF50;
+    color: white;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+  }
+
+  .btn-verde:hover {
+    background: #45a049;
+  }
+  .galeria-3d {
+    width: 300px;
+    height: 300px;
+    position: relative;
+    transform-style: preserve-3d;
+    animation: girar 40s linear infinite;
+    margin-top: 60px;
+  }
+
+  .galeria-3d:hover {
+    animation-play-state: paused;
+  }
+
+  .foto {
+    position: absolute;
+    top: 0; left: 0;
+    width: 200px;
+    height: 260px;
+    transform: rotateY(calc(var(--i) * 45deg)) translateZ(400px);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+  }
+
+  .foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.5);
+    transition: transform 0.5s ease, box-shadow 0.5s ease;
+  }
+
+  .foto:hover img {
+    transform: scale(1.1) rotate(-1deg);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.7);
+  }
+
+  .texto-encima {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0,0,0,0.6);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .foto:hover .texto-encima {
+    opacity: 1;
+  }
+
+  @keyframes girar {
+    from { transform: perspective(1000px) rotateY(0deg); }
+    to   { transform: perspective(1000px) rotateY(360deg); }
+  }
+
+</style>
+<body>
+  <div class="background"></div>
+
+  <div class="botones-explora">
+    <a href="index.html" class="btn-verde">INICIO</a>
+    <a href="productos.html" class="btn-verde">🛍 PRODUCTOS</a>
+    <a href="ubicacion.html" class="btn-verde">📌UBICACIÓN</a>
+  </div>
+
+  <header>
+    <h1>MERCADO CENTRAL "LLALLAGUA"</h1>
+    <img src="escudollallagua.png" alt="Logo" width="70"/>
+    <h2 style="color: lightgreen; text-shadow:1px 1px 4px black;">GALERIA DE IMÁGENES DEL MERCADO CENTRAL</h2>
+  </header>
+  <div class="galeria-3d">
+    <div class="foto" style="--i:0;"><img src="Imagen1.jpg" alt=""><div class="texto-encima">Parte Trasera</div></div>
+    <div class="foto" style="--i:1;"><img src="Imagen2.jpg" alt=""><div class="texto-encima">Sector de Atras</div></div>
+    <div class="foto" style="--i:2;"><img src="Imagen3.jpg" alt=""><div class="texto-encima">Puesto de Verduras</div></div>
+    <div class="foto" style="--i:3;"><img src="Imagen4.jpg" alt=""><div class="texto-encima">Pasillo principal</div></div>
+    <div class="foto" style="--i:4;"><img src="Imagen5.jpg" alt=""><div class="texto-encima">Pasillo</div></div>
+    <div class="foto" style="--i:5;"><img src="Imagen6.jpg" alt=""><div class="texto-encima">Entrada Comedor</div></div>
+    <div class="foto" style="--i:6;"><img src="Imagen7.jpg" alt=""><div class="texto-encima">Entrada principal</div></div>
+    <div class="foto" style="--i:7;"><img src="Imagen8.jpg" alt=""><div class="texto-encima">Calle que dirige al mercado</div></div>
+    <div class="foto" style="--i:8;"><img src="carness.jpg" alt=""><div class="texto-encima">Puesto de Carnes</div></div>
+    <div class="foto" style="--i:9;"><img src="comidas.png" alt=""><div class="texto-encima">Puestos de las Comidas</div></div>
+    <div class="foto" style="--i:9;"><img src="verduritas.png" alt=""><div class="texto-encima">Sector de Frutas</div></div>
+    <div class="foto" style="--i:9;"><img src="verduras2.png" alt=""><div class="texto-encima">Sector de Verduras</div></div>
+    <div class="foto" style="--i:9;"><img src="Frielas.png" alt=""><div class="texto-encima">Sector de Friales</div></div>
+  </div>
+
+</body>
+</html>

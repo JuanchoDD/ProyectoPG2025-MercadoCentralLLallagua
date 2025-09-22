@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyecto PROGRAMACIÓN GRÁFICA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Roboto:wght@400&display=swap" rel="stylesheet">
+  <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Roboto', sans-serif;
+      min-height: 100vh;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+    .background {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: url('FondoIndex2.png') no-repeat center center;
+      background-size: cover;
+      animation: proAnimation 12s infinite alternate ease-in-out;
+      z-index: -1;
+      filter: brightness(0.9);
+    }
+    @keyframes proAnimation {
+      0% { transform: scale(1) translateY(0); }
+      50% { transform: scale(1.2) translateY(-20px); }
+      100% { transform: scale(1.1) translateY(20px); }
+    }
+    header { position: relative; z-index: 5; }
+    .barra-superior {
+      display: flex; justify-content: space-between; padding: 8px 20px; align-items: center;
+    }
+    .menu-button {
+      background: linear-gradient(135deg, #2e7d32, #81c784);
+      color: white; border: none; font-size: 18px; padding: 10px 18px;
+      border-radius: 10px; cursor: pointer; font-weight: bold;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.4); transition: all 0.3s ease;
+    }
+    .menu-button:hover { transform: scale(1.1) rotate(-2deg); box-shadow: 0 6px 15px rgba(0,0,0,0.6); }
+    .barra-derecha h1 {
+      font-family: 'Poppins', sans-serif; font-size: 34px; font-weight: 600; color: #fff;
+      text-shadow: 3px 3px 8px rgba(0,0,0,0.6);
+      animation: bajarSubir 4s infinite alternate ease-in-out;
+    }
+    @keyframes bajarSubir {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(15px); }
+      100% { transform: translateY(0); }
+    }
+    .barra-derecha img { height: 80px; margin-top: 5px; }
+    .line-light-green {
+      text-align: center; padding: 20px;
+    }
+    .line-light-green h1 {
+      font-family: 'Poppins', sans-serif; font-size: 32px; font-weight: 600;
+      color: #81c784; text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+    }
+    .botones-explora {
+      margin: 30px auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 40px;
+      width: 90%;
+      max-width: 1200px;
+    }
+    .btn-verde {
+      background: linear-gradient(135deg, #2e7d32, #66bb6a);
+      color: #fff; padding: 14px 32px; border: none; border-radius: 14px;
+      font-size: 18px; font-weight: bold; cursor: pointer; text-decoration: none;
+      text-align: center; min-width: 180px; transition: all 0.4s ease;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.4); position: relative; overflow: hidden;
+    }
+    .btn-verde::after {
+      content: ""; position: absolute; top: 0; left: -150%; width: 150%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.4), transparent);
+      transition: all 0.6s ease;
+    }
+    .btn-verde:hover::after { left: 100%; }
+    .btn-verde:hover {
+      transform: scale(1.1) rotate(-1deg);
+      box-shadow: 0 10px 20px rgba(46, 125, 50, 0.6);
+    }
+    #overlay-text {
+      margin: 20px auto;
+      width: 70%;
+      color: white;
+      font-size: 16px;
+      font-family: 'Roboto', sans-serif;
+      padding: 20px;
+      background: rgba(0, 77, 0, 0.6);
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    #overlay-text:hover { transform: scale(1.03); background: rgba(0, 108, 0, 0.8); box-shadow: 0 6px 25px rgba(255,255,255,0.3); }
+    #escudo-3d {
+      margin: 40px auto;
+      width: 250px;
+      height: 300px;
+    }
+    footer {
+      position: relative;
+      margin-top: 30px;
+      background: linear-gradient(135deg, #1b5e20, #4caf50);
+      color: white; text-align: center; padding: 10px 20px 20px 20px; overflow: hidden;
+    }
+    .bubble, .light {
+      position: absolute; border-radius: 50%; opacity: 0.3; animation: rise 8s infinite;
+    }
+    @keyframes rise {
+      0% { transform: translateY(100%); opacity: 0.3; }
+      50% { opacity: 0.6; }
+      100% { transform: translateY(-120%); opacity: 0; }
+    }
+    .bubble:nth-child(1) { width: 20px; height: 20px; left: 10%; animation-duration: 6s; background: rgba(255,255,255,0.2);}
+    .bubble:nth-child(2) { width: 15px; height: 15px; left: 25%; animation-duration: 8s; background: rgba(255,255,255,0.15);}
+    .bubble:nth-child(3) { width: 25px; height: 25px; left: 40%; animation-duration: 10s; background: rgba(255,255,255,0.25);}
+    .bubble:nth-child(4) { width: 10px; height: 10px; left: 60%; animation-duration: 7s; background: rgba(255,255,255,0.2);}
+    .bubble:nth-child(5) { width: 18px; height: 18px; left: 80%; animation-duration: 9s; background: rgba(255,255,255,0.18);}
+    .light:nth-child(6) { width: 8px; height: 8px; left: 15%; animation-duration: 4s; background: rgba(255,255,255,0.4);}
+    .light:nth-child(7) { width: 10px; height: 10px; left: 50%; animation-duration: 5s; background: rgba(255,255,255,0.35);}
+    .light:nth-child(8) { width: 6px; height: 6px; left: 75%; animation-duration: 6s; background: rgba(255,255,255,0.4);}
+    .footer-text { position: relative; z-index: 2; font-size: 16px; }
+    @media (max-width: 768px) {
+      .botones-explora { grid-template-columns: 1fr; gap: 20px; }
+      #overlay-text { width: 90%; font-size: 14px; }
+      #escudo-3d { width: 200px; height: 250px; }
+      .barra-derecha h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="background"></div>
+
+  <header>
+    <div class="barra-superior">               
+      <button onclick="window.location.href='estructura.html'" class="menu-button">🔹 ESTRUCTURA EN 3D</button>      
+      <div class="barra-derecha">    
+        <h1>MERCADO CENTRAL "LLALLAGUA"</h1>
+        <img src="escudollallagua.png" alt="Escudo">
+      </div>
+    </div>
+  </header> 
+
+  <div class="line-light-green">
+    <h1>🍃✨ ¡BIENVENIDOS AL MERCADO CENTRAL DE LLALLAGUA! ✨🍃</h1>
+  </div>
+
+  <div class="botones-explora">
+    <a href="productos.html" class="btn-verde">🛍 PRODUCTOS</a>
+    <a href="galeria.html" class="btn-verde">✨ GALERÍA</a>
+    <a href="ubicacion.html" class="btn-verde">📌 UBICACIÓN</a>
+  </div>
+
+  <div id="overlay-text">
+    <h2>HISTORIA</h2>
+    <p>El Mercado Central de Llallagua nació a principios del siglo XX, impulsado por el auge minero que atrajo a numerosos trabajadores y comerciantes a la ciudad. 
+    Con el tiempo, se consolidó como el principal centro de abastecimiento para la población local, adaptándose a los cambios económicos y sociales de la región.</p>                   
+  </div>
+  <div id="escudo-3d">
+    <a-scene embedded background="transparent: true">
+      <a-entity gltf-model="escudo.glb" position="0 1.2 -3" scale="2 2 2" rotation="0 0 0" 
+                animation="property: rotation; to: 0 360 0; loop: true; dur: 8000; easing: linear">
+      </a-entity>
+      <a-camera position="0 1.6 3"></a-camera>
+    </a-scene>
+  </div>
+  <footer>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="light"></div>
+    <div class="footer-text">Hecho por Juan de Dios Lopez</div>
+    <div class="footer-text"> © 2025 Todos los derechos reservados</div>
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sector Comida</title>
+  <script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+  <style>
+    body { margin: 0; overflow: hidden; }
+    #menu {
+      position: fixed;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(255,255,255,0.85);
+      padding: 10px;
+      border-radius: 8px;
+      z-index: 100;
+    }
+    #menu button {
+      padding: 12px 20px;
+      font-size: 1.2rem;
+      border-radius: 8px;
+      border: none;
+      background-color: #01070d;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.3s;
+    }
+    #menu button:hover {
+      background-color: #0056b3;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="menu">
+    <button onclick="window.location.href='estructura.html'">IR A MODELADO</button>
+    <button onclick="window.location.href='helados.html'">Sector Friales</button>
+    <button onclick="window.location.href='frutas.html'">Sector Frutas</button>
+    <button onclick="window.location.href='carnes.html'">Sector Carnes</button>
+  </div>
+
+  <a-scene background="color: #000000">
+    <a-assets>
+      <img id="texture360" src="general.jpg" crossorigin="anonymous">
+    </a-assets>
+    <a-sky 
+      src="#texture360" 
+      rotation="0 -90 0"
+      material="shader: standard; side: back; toneMapped: true; minFilter: LinearMipMapLinearFilter; magFilter: LinearFilter;">
+    </a-sky>
+    <a-entity 
+      id="camara" 
+      camera 
+      look-controls="pointerLockEnabled: true; touchEnabled: true" 
+      position="0 1.6 0">
+    </a-entity>
+    <a-entity light="type: ambient; intensity: 0.6; color: #ffffff"></a-entity>
+  </a-scene>
+
+</body>
+</html>

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Central de Llallagua</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden; 
+      font-family: Arial, sans-serif;
+    }
+    canvas {
+      display: block;
+    }
+    #principal {
+      position: absolute;
+      top: 1px; 
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 10;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    #principal h1 {
+      font-size: 3rem;
+      color: #f2f4f6;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+      margin-bottom: 15px;
+    }
+    #principal img#escudo {
+      width: 80px;  
+      height: auto;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+    #inicio-btn {
+      padding: 10px 20px;
+      font-size: 1.5rem;
+      border-radius: 8px;
+      border: none;
+      background: linear-gradient(45deg, #00ff00, #007700);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      pointer-events: auto;
+      text-shadow: 1px 1px 2px black;
+      animation: floatBtn 2.5s ease-in-out infinite, glowBtn 1.5s ease-in-out infinite alternate;
+      transition: transform 0.3s ease;
+    }
+    #inicio-btn:hover {
+      background: linear-gradient(45deg, #00cc00, #005500);
+      transform: scale(1.1);
+    }
+    @keyframes floatBtn {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+      100% { transform: translateY(0); }
+    }
+    @keyframes glowBtn {
+      0% { box-shadow: 0 0 5px #00ff00; }
+      50% { box-shadow: 0 0 20px #00ff00; }
+      100% { box-shadow: 0 0 5px #00ff00; }
+    }
+    #menu {
+      position: fixed;
+      top: 50%;
+      right: 10px;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: rgba(255,255,255,0.85);
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      z-index: 20;
+      transition: all 0.3s ease;
+    }
+    #menu button {
+      padding: 15px 25px;
+      font-size: 1.5rem;
+      border-radius: 8px;
+      border: none;
+      background-color: #43723e;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #menu button:hover {
+      background: linear-gradient(45deg, #00ff00, #005500);
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 600px) {
+      #principal h1 {
+        font-size: 2rem;
+      }
+      #principal img#escudo {
+        width: 80px;
+      }
+      #menu button, #inicio-btn {
+        padding: 10px 15px;
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="principal">
+    <button id="inicio-btn" onclick="window.location.href='index.html'">INICIO</button>
+    <div style="text-align: center;">
+      <h1>MODELADO MERCADO CENTRAL DE LLALLAGUA</h1>
+      <img id="escudo" src="escudollallagua.png" alt="Escudo de Llallagua">
+    </div>
+  </div>
+  <div id="menu">
+    <button onclick="window.location.href='comida.html'">Sector Comida</button>
+    <button onclick="window.location.href='helados.html'">Sector Friales</button>
+    <button onclick="window.location.href='frutas.html'">Sector Frutas</button>
+    <button onclick="window.location.href='carnes.html'">Sector Carnes</button>
+  </div>
+  <script type="module">
+    import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.116.1/build/three.module.js";
+    import { FBXLoader } from 'https://cdn.jsdelivr.net/npm/three@0.118.1/examples/jsm/loaders/FBXLoader.js';
+    import { OrbitControls } from "https://cdn.jsdelivr.net/npm/three@0.116.1/examples/jsm/controls/OrbitControls.js";
+
+    const scene = new THREE.Scene();
+
+    const loader = new THREE.TextureLoader();
+    loader.load('fondoestructura.png', function(texture) {
+      scene.background = texture;
+    });
+
+    const camera = new THREE.PerspectiveCamera(
+      75,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      1000
+    );
+    camera.position.set(0, 2, 5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+
+    const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+    scene.add(ambientLight);
+
+    const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+    directionalLight.position.set(10, 10, 10);
+    scene.add(directionalLight);
+
+    function push_model_fbx(px, py, pz, tam, modelo) {
+      const fbxloader = new FBXLoader();
+      fbxloader.load(modelo, function (fbxobject) {
+        fbxobject.traverse(function (child) {
+          if (child.isMesh) {
+            child.castShadow = true;
+            child.receiveShadow = true;
+          }
+        });
+        fbxobject.scale.set(tam, tam, tam);
+        fbxobject.position.set(px, py, pz);
+        scene.add(fbxobject);
+      });
+    }
+
+    push_model_fbx(1, 1, 1, 0.01, 'mercado dentral.fbx');
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+  </script>
+
+</body>
+</html>
